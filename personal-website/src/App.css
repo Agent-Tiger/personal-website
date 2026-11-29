@@ -774,6 +774,17 @@
 .pitch-row.linked { position: relative; cursor: pointer; }
 .pitch-link::after { content: ''; position: absolute; inset: 0; }
 .pitch-row.linked:hover b { color: var(--accent); }
+.pitch-link { display: flex; align-items: center; gap: 0.4rem; }
+.pdf-tag {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  white-space: nowrap;
+}
+.pitch-row.linked:hover .pdf-tag { color: var(--accent); border-color: var(--accent); }
+.pitch-thesis { grid-column: 1 / -1; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
 
 .side { font-size: 0.72rem; }
 .side-long { color: var(--green); }
@@ -972,7 +983,8 @@
     grid-template-areas:
       'ticker target'
       'venue side'
-      'date date';
+      'date date'
+      'thesis thesis';
     row-gap: 0.25rem;
   }
 
@@ -981,6 +993,7 @@
   .pitch-venue { grid-area: venue; font-size: 0.75rem; }
   .pitch-row > [role='cell']:nth-child(2) { grid-area: side; text-align: right; }
   .pitch-date { grid-area: date; }
+  .pitch-thesis { grid-area: thesis; }
 
   .footer-container { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
   .prompt-btn kbd { display: none; }

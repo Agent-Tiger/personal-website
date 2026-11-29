@@ -118,15 +118,15 @@ export const projects = [
 ]
 
 export const pitches = [
-  { ticker: 'PL', name: 'planet labs', side: 'short', date: 'jul 2026', venue: 'consortium', target: '$18.55' },
-  { ticker: 'EVLV', name: 'evolv', side: 'long', date: 'apr 2026', venue: 'usit', target: '$8.34', file: '/pitches/evlv.pdf' },
-  { ticker: 'HIMS', name: 'hims & hers', side: 'long', date: 'mar 2026', venue: 'independent', target: '$32.00' },
-  { ticker: 'PLOW', name: 'douglas dynamics', side: 'long', date: 'feb 2026', venue: 'texas stock pitch', target: '$65.83', badge: 'qualified', file: '/pitches/plow.pdf' },
-  { ticker: 'FISV', name: 'fiserv', side: 'long', date: 'feb 2026', venue: 'uga competition', target: '$81.48', badge: 'qualified', file: '/pitches/fisv.pdf' },
-  { ticker: 'KBR', name: 'kbr', side: 'long', date: 'jan 2026', venue: 'usit', target: '$65.98', file: '/pitches/kbr.pdf' },
-  { ticker: 'AGYS', name: 'agilysys', side: 'short', date: 'dec 2025', venue: 'usit', target: '$57.97', file: '/pitches/agys.pdf' },
-  { ticker: 'DLO', name: 'dlocal', side: 'long', date: 'nov 2025', venue: 'texas capital collective', target: '$23.22', file: '/pitches/dlo.pdf' },
-  { ticker: 'QVCGA', name: 'qvc group', side: 'short', date: 'oct 2025', venue: 'usit', target: 'bankruptcy', file: '/pitches/qvcga.pdf' },
+  { ticker: 'PL', name: 'planet labs', side: 'short', date: 'jul 2026', venue: 'consortium', target: '$18.55', thesis: 'real growth, but ~22x forward revenue already assumes years of flawless execution.' },
+  { ticker: 'EVLV', name: 'evolv', side: 'long', date: 'apr 2026', venue: 'usit', target: '$8.34', file: '/pitches/evlv.pdf', featured: true, thesis: 'laws and liability push demand for weapons screening; the market underrates recurring revenue.' },
+  { ticker: 'HIMS', name: 'hims & hers', side: 'long', date: 'mar 2026', venue: 'independent', target: '$32.00', thesis: 'the regulatory and novo legal overhang cleared before the stock repriced.' },
+  { ticker: 'PLOW', name: 'douglas dynamics', side: 'long', date: 'feb 2026', venue: 'texas stock pitch', target: '$65.83', badge: 'qualified', file: '/pitches/plow.pdf', featured: true, thesis: 'lean dealers plus early snow force restocking, and truck upfit backlog is underpriced.' },
+  { ticker: 'FISV', name: 'fiserv', side: 'long', date: 'feb 2026', venue: 'uga competition', target: '$81.48', badge: 'qualified', file: '/pitches/fisv.pdf', featured: true, thesis: 'the sell-off prices temporary headwinds as permanent decline.' },
+  { ticker: 'KBR', name: 'kbr', side: 'long', date: 'jan 2026', venue: 'usit', target: '$65.98', file: '/pitches/kbr.pdf', thesis: 'a spin-off and $3b of protested contracts can unlock two mispriced businesses.' },
+  { ticker: 'AGYS', name: 'agilysys', side: 'short', date: 'dec 2025', venue: 'usit', target: '$57.97', file: '/pitches/agys.pdf', thesis: 'margin hopes ignore rising costs, product complaints and a slow marriott rollout.' },
+  { ticker: 'DLO', name: 'dlocal', side: 'long', date: 'nov 2025', venue: 'texas capital collective', target: '$23.22', file: '/pitches/dlo.pdf', thesis: 'one api for local payments in 40+ emerging markets makes a sticky moat.' },
+  { ticker: 'QVCGA', name: 'qvc group', side: 'short', date: 'oct 2025', venue: 'usit', target: 'bankruptcy', file: '/pitches/qvcga.pdf', featured: true, thesis: 'a debt exchange only buys time; the common equity is left worthless.' },
 ]
 
 const wiki = (p) => `https://en.wikipedia.org/wiki/${p}`
