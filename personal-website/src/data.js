@@ -119,16 +119,14 @@ export const projects = [
 
 export const pitches = [
   { ticker: 'PL', name: 'planet labs', side: 'short', date: 'jul 2026', venue: 'consortium', target: '$18.55' },
-  { ticker: 'EVLV', name: 'evolv', side: 'long', date: 'apr 2026', venue: 'usit', target: '$8.34' },
+  { ticker: 'EVLV', name: 'evolv', side: 'long', date: 'apr 2026', venue: 'usit', target: '$8.34', file: '/pitches/evlv.pdf' },
   { ticker: 'HIMS', name: 'hims & hers', side: 'long', date: 'mar 2026', venue: 'independent', target: '$32.00' },
-  { ticker: 'PLOW', name: 'douglas dynamics', side: 'long', date: 'feb 2026', venue: 'texas stock pitch', target: '$65.83', badge: 'qualified' },
-  { ticker: 'FISV', name: 'fiserv', side: 'long', date: 'feb 2026', venue: 'uga competition', target: '$81.48', badge: 'qualified' },
-  { ticker: 'KBR', name: 'kbr', side: 'long', date: 'jan 2026', venue: 'usit', target: '$65.98' },
-  { ticker: 'CVE', name: 'cenovus', side: 'long', date: 'jan 2026', venue: 'texas energy capital', target: '$25.67' },
-  { ticker: 'AGYS', name: 'agilysys', side: 'short', date: 'dec 2025', venue: 'usit', target: '$57.97' },
-  { ticker: 'DLO', name: 'dlocal', side: 'long', date: 'nov 2025', venue: 'texas capital collective', target: '$23.22' },
-  { ticker: 'QVCGA', name: 'qvc group', side: 'short', date: 'oct 2025', venue: 'usit', target: 'bankruptcy' },
-  { ticker: 'LI', name: 'li auto', side: 'long', date: 'oct 2025', venue: 'point72 competition', target: '$31.06' },
+  { ticker: 'PLOW', name: 'douglas dynamics', side: 'long', date: 'feb 2026', venue: 'texas stock pitch', target: '$65.83', badge: 'qualified', file: '/pitches/plow.pdf' },
+  { ticker: 'FISV', name: 'fiserv', side: 'long', date: 'feb 2026', venue: 'uga competition', target: '$81.48', badge: 'qualified', file: '/pitches/fisv.pdf' },
+  { ticker: 'KBR', name: 'kbr', side: 'long', date: 'jan 2026', venue: 'usit', target: '$65.98', file: '/pitches/kbr.pdf' },
+  { ticker: 'AGYS', name: 'agilysys', side: 'short', date: 'dec 2025', venue: 'usit', target: '$57.97', file: '/pitches/agys.pdf' },
+  { ticker: 'DLO', name: 'dlocal', side: 'long', date: 'nov 2025', venue: 'texas capital collective', target: '$23.22', file: '/pitches/dlo.pdf' },
+  { ticker: 'QVCGA', name: 'qvc group', side: 'short', date: 'oct 2025', venue: 'usit', target: 'bankruptcy', file: '/pitches/qvcga.pdf' },
 ]
 
 const wiki = (p) => `https://en.wikipedia.org/wiki/${p}`

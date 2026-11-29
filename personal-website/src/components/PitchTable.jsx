@@ -38,9 +38,15 @@ export default function PitchTable() {
           <span role="columnheader" className="r">target</span>
         </div>
         {rows.map((p) => (
-          <div className={`pitch-row ${p.badge ? 'hl' : ''}`} role="row" key={p.ticker}>
+          <div className={`pitch-row ${p.badge ? 'hl' : ''} ${p.file ? 'linked' : ''}`} role="row" key={p.ticker}>
             <span role="cell" className="pitch-ticker">
-              <b>{p.ticker}</b>
+              {p.file ? (
+                <a className="pitch-link" href={p.file} target="_blank" rel="noopener noreferrer" aria-label={`open ${p.name} pitch (pdf)`}>
+                  <b>{p.ticker} ↗</b>
+                </a>
+              ) : (
+                <b>{p.ticker}</b>
+              )}
               <span className="pitch-name">{p.name}</span>
             </span>
             <span role="cell">
