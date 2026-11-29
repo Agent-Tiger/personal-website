@@ -1,25 +1,27 @@
 # hamzau.xyz
 
-My personal website: who I am, what I work on, my projects and my stock pitches.
+My personal website: who I am, what I am working on, my projects and my stock pitches.
 
 **[Visit hamzau.xyz](https://www.hamzau.xyz/)**
 
-## What is in it
+![hamzau.xyz home page](docs/screenshot.jpg)
 
-- A terminal-style introduction, a scrolling pitch ticker and a command palette.
-- Dot-matrix art panels drawn in code between sections.
-- All text and links live in one file, `personal-website/src/data.js`.
+## Details worth a look
 
-## Run it
+- **Dot-matrix art** generated in code between sections, with no image files.
+- A **typing terminal** introduction, a **stock pitch ticker**, and a **command palette** (press `/`).
+- All text, links and pitches live in one file: `personal-website/src/data.js`.
+
+## Stack and setup
+
+React and Vite, with no UI library.
 
 ```bash
 cd personal-website
 npm install
-npm run dev        # build with: npm run build
+npm run dev        # production build: npm run build
 ```
 
-Built with React and Vite.
+---
 
-## Author
-
-[Hamza Usman](https://www.hamzau.xyz/) · [GitHub](https://github.com/Agent-Tiger) · [LinkedIn](https://linkedin.com/in/hamza~usman/) · [X](https://x.com/hamzzausman)
+Made by [Hamza Usman](https://www.hamzau.xyz/) · [more projects](https://github.com/Agent-Tiger)
