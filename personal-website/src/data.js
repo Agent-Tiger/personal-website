@@ -55,17 +55,19 @@ export const previous = [
 export const projects = [
   {
     name: 'autopitch',
-    kind: 'ai / agents',
+    kind: 'ai / research',
     year: '2026',
-    blurb: 'multi-agent engine that hunts for stock pitch ideas.',
+    blurb: 'an autoresearch loop for equity research: it writes a stock pitch, then tries to break it.',
     details: [
-      'screens ~735 us-listed stocks on dislocation, earnings reaction, short interest, insider buys and catalyst timing',
-      'llm triage → deep research → competition-style pitch draft',
-      'a red-team agent attacks every pitch, the writer revises, and a two-model judge ranks ideas on a leaderboard',
-      'every kept version is a git commit; a watchdog keeps it running unattended',
+      'agents read filings and calls, argue long and short, and build a model',
+      'code recomputes the numbers; a second model fact-checks every claim',
+      'a red team attacks the thesis; only improved revisions survive',
+      'anyone can run it on their own computer with their own claude',
     ],
-    stack: ['python', 'claude code', 'anthropic sdk'],
-    status: 'private prototype',
+    stack: ['python', 'claude code', 'next.js', 'supabase'],
+    status: 'shipped',
+    href: 'https://autopitch-one.vercel.app',
+    cta: 'read the write-up',
   },
   {
     name: 'king of the hill',
@@ -78,7 +80,7 @@ export const projects = [
     ],
     stack: ['unity', 'c#', 'photon', 'webgl'],
     status: 'shipped',
-    href: 'https://agent-tiger.github.io/KingofHillWebsite/',
+    href: 'https://agent-tiger.github.io/king-of-the-hill/',
     cta: 'play in browser',
   },
   {
