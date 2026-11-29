@@ -5,7 +5,10 @@ const FILTERS = ['all', 'long', 'short']
 
 export default function PitchTable() {
   const [filter, setFilter] = useState('all')
-  const rows = pitches.filter((p) => filter === 'all' || p.side === filter)
+  // featured pitches first; each group keeps the newest-first order of data.js
+  const rows = pitches
+    .filter((p) => filter === 'all' || p.side === filter)
+    .sort((a, b) => Boolean(b.featured) - Boolean(a.featured))
   const longs = pitches.filter((p) => p.side === 'long').length
 
   return (
