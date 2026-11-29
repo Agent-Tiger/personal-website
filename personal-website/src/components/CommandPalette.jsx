@@ -37,7 +37,7 @@ const COMMANDS = {
   cv: { desc: 'open my resume', run: () => { open(LINKS.cv); return ['opening resume…'] } },
   play: {
     desc: 'play king of the hill',
-    run: () => { open('https://agent-tiger.github.io/KingofHillWebsite/'); return ['loading game…'] },
+    run: () => { open('https://agent-tiger.github.io/king-of-the-hill/'); return ['loading game…'] },
   },
   contact: { desc: 'send me an email', run: () => { window.location.href = LINKS.email; return ['opening mail…'] } },
   linkedin: { desc: 'linkedin profile', run: () => { open(LINKS.linkedin); return ['opening linkedin…'] } },
