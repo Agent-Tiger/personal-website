@@ -8,8 +8,8 @@ My personal website: who I am, what I am working on, my projects and my stock pi
 
 ## Details worth a look
 
-- **One field of dots**, drawn in WebGL, that changes shape as you scroll and parts around text.
-- A **name set in tiny characters of code**, and a **command palette** (press `/`).
+- **Dot-matrix art** generated in code between sections, with no image files.
+- A **typing terminal** introduction, a **stock pitch ticker**, and a **command palette** (press `/`).
 - All text, links and pitches live in one file: `personal-website/src/data.js`.
 
 ## Stack and setup

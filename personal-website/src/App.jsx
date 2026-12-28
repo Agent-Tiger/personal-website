@@ -1,7 +1,10 @@
 import { useEffect, useState, useCallback } from 'react'
 import longhornsLogo from './assets/longhorns.png'
 import { LINKS, education, current, previous, projects, writing, interests, languages, plates } from './data'
-import Field from './components/Field'
+import { corridor, ring, market, particleText } from './art/scenes'
+import DotArt from './components/DotArt'
+import Cursor from './components/Cursor'
+import Ticker from './components/Ticker'
 import Hero from './components/Hero'
 import Nav from './components/Nav'
 import Section from './components/Section'
@@ -13,15 +16,16 @@ import PitchTable from './components/PitchTable'
 import CommandPalette from './components/CommandPalette'
 import { GitHubIcon, LinkedInIcon, XIcon, InstagramIcon } from './components/Icons'
 import './App.css'
-import './plus.css'
+
+const talk = particleText("let's talk.")
 
 function TagGrid({ items }) {
   return (
-    <div className="words">
-      {items.map((item, i) => (
-        <span key={item.label}>
-          <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>{i < items.length - 1 ? ', ' : ''}
-        </span>
+    <div className="tag-grid">
+      {items.map((item) => (
+        <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="tag">
+          {item.label}
+        </a>
       ))}
     </div>
   )
@@ -47,8 +51,9 @@ export default function App() {
   return (
     <div className="app">
       <div className="grain" aria-hidden="true" />
-      <Field />
+      <Cursor />
       <Hero onOpenPalette={openPalette} />
+      <Ticker />
       <Nav />
 
       <main className="main">
@@ -61,9 +66,15 @@ export default function App() {
               <div className="edu-detail">{education.detail}</div>
             </div>
           </div>
+          <p className="prose">
+            i got into markets at 13 and lost money on a penny stock pump-and-dump. since then i&apos;ve
+            tried to learn how investing actually works: pitching stocks, researching companies for
+            funds, and building ai tools that do the first pass of research for me. long term i want
+            to invest in founders, then fund opportunities for kids from places like the one i grew up in.
+          </p>
         </Section>
 
-        <Plate scene="corridor" caption={plates.work} align="right" />
+        <Plate scene={corridor} caption={plates.work} align="right" />
 
         <Section id="work" title="ls ~/work --current">
           <ExperienceList items={current} live />
@@ -73,10 +84,10 @@ export default function App() {
           <ExperienceList items={previous} />
         </Section>
 
-        <Plate scene="ring" caption={plates.projects} />
+        <Plate scene={ring} caption={plates.projects} />
 
         <Section id="projects" title="ls ~/projects">
-          <div className="rows">
+          <div className="projects">
             {projects.map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
         </Section>
@@ -85,7 +96,7 @@ export default function App() {
           <WritingList items={writing} />
         </Section>
 
-        <Plate scene="market" caption={plates.pitches} />
+        <Plate scene={market} caption={plates.pitches} />
 
         <Section id="pitches" title="cat pitches.csv">
           <PitchTable />
@@ -97,9 +108,10 @@ export default function App() {
           <TagGrid items={languages} />
         </Section>
 
-        <div className="talk">
-          <a href={LINKS.email} data-scene="talk" aria-label="email hamza" />
-        </div>
+        <a href={LINKS.email} className="talk" aria-label="email hamza">
+          <DotArt scene={talk} />
+          <span className="talk-hint">hover to scatter · click to email</span>
+        </a>
       </main>
 
       <footer className="footer">
@@ -113,7 +125,7 @@ export default function App() {
           </div>
         </div>
         <div className="footer-hint">
-          press <kbd>/</kbd> for the command line
+          press <kbd>/</kbd> for the command line · built by hamza with react + vite
         </div>
       </footer>
 
