@@ -1,18 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { LINKS, whoami, sections } from '../data'
 
-const CHAI = [
-  '      ( (',
-  '       ) )',
-  '    ........',
-  '    |      |]',
-  '    \\      /',
-  "     `----'",
-  'doodh pati chai. strong, sweet, always.',
-]
-
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-const open = (url) => window.open(url, '_blank', 'noopener,noreferrer')
+const open = (url) => Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer' }).click()
 
 /* Each command returns lines to print and optionally an action + close flag. */
 const COMMANDS = {
@@ -45,8 +35,6 @@ const COMMANDS = {
   github: { desc: 'github profile', run: () => { open(LINKS.github); return ['opening github…'] } },
   clear: { desc: 'clear the screen', clear: true },
   exit: { desc: 'close this', close: true },
-  chai: { hidden: true, run: () => CHAI },
-  cats: { hidden: true, run: () => ['8 stray cats. stormy, zuko, yuki and five more.', '=^.^=  =^.^=  =^.^='] },
   'sudo hire hamza': {
     hidden: true,
     run: () => {
@@ -56,7 +44,7 @@ const COMMANDS = {
   },
   sudo: { hidden: true, run: () => ['nice try. try: sudo hire hamza'] },
   pwd: { hidden: true, run: () => ['/home/hamza/austin/tx'] },
-  hello: { hidden: true, run: () => ['salaam! 👋'] },
+  hello: { hidden: true, run: () => ['salaam!'] },
 }
 
 const SUGGEST = ['help', 'projects', 'pitches', 'cv', 'play', 'contact']

@@ -12,9 +12,7 @@ export const LINKS = {
 export const quote = '"There is nothing impossible to him who will try" (Alexander the Great)'
 
 export const whoami = [
-  'sophomore at ut austin studying business + code.',
-  'born in pakistan, moved to texas at 9.',
-  'i research startups, pitch stocks, build tools with ai, and write about it.',
+  'i research startups, pitch stocks, and build tools with ai.',
 ]
 
 export const status = "building ut's angel network + writing about ai in finance"
@@ -27,7 +25,7 @@ export const plates = {
 }
 
 export const education = {
-  degree: 'b.b.a. — canfield business honors',
+  degree: 'b.b.a. in finance, canfield business honors',
   school: 'the university of texas at austin',
   detail: 'certificate: programming & computation · 2025–2029',
 }
@@ -145,7 +143,6 @@ export const pitches = [
 const wiki = (p) => `https://en.wikipedia.org/wiki/${p}`
 
 export const interests = [
-  { label: 'chai making', href: wiki('Masala_chai') },
   { label: 'calligraphy', href: wiki('Arabic_calligraphy') },
   { label: 'thrifting', href: wiki('Thrift_store') },
   { label: 'chess', href: wiki('Chess') },

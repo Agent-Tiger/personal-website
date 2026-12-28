@@ -39,36 +39,25 @@ function repel(x, y, p, R = 120, F = 34) {
   return out
 }
 
-/* Collects dots into a few alpha buckets so each frame is ~10 fill calls. */
-export function makeBatcher(levels = 10) {
-  let paths = []
-  return {
-    reset() {
-      paths = Array.from({ length: levels + 1 }, () => null)
-    },
-    add(x, y, r, a) {
-      if (a <= 0.01 || r <= 0.05) return
-      const li = clamp(Math.ceil(a * levels), 1, levels)
-      const p = paths[li] || (paths[li] = new Path2D())
-      if (r < 1.15) p.rect(x - r, y - r, r * 2, r * 2)
-      else { p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU) }
-    },
-    rect(x, y, w, h, a) {
-      if (a <= 0.01) return
-      const li = clamp(Math.ceil(a * levels), 1, levels)
-      const p = paths[li] || (paths[li] = new Path2D())
-      p.rect(x, y, w, h)
-    },
-    flush(ctx, color) {
-      ctx.fillStyle = color
-      for (let i = 1; i <= levels; i++) {
-        if (!paths[i]) continue
-        ctx.globalAlpha = i / levels
-        ctx.fill(paths[i])
-      }
-      ctx.globalAlpha = 1
-    },
+/* Records every dot of a scene in a fixed order, so dot 512 of one scene can
+   travel to dot 512 of the next. Hidden dots are recorded with alpha 0. */
+export function makeRecorder(cap = 26000) {
+  const X = new Float32Array(cap), Y = new Float32Array(cap), RW = new Float32Array(cap), RH = new Float32Array(cap), A = new Float32Array(cap)
+  const o = { X, Y, RW, RH, A, n: 0 }
+  o.reset = () => { o.n = 0 }
+  o.rect = (x, y, w, h, a) => {
+    const i = o.n
+    if (i >= cap) return
+    X[i] = x + w / 2; Y[i] = y + h / 2; RW[i] = w / 2; RH[i] = h / 2; A[i] = a
+    o.n++
   }
+  o.add = (x, y, r, a) => {
+    const i = o.n
+    if (i >= cap) return
+    X[i] = x; Y[i] = y; RW[i] = r; RH[i] = r; A[i] = a
+    o.n++
+  }
+  return o
 }
 
 /* ── 1. twisting ribbon that frays into dust, then a dotted tail ── */
@@ -83,9 +72,12 @@ export const ribbon = {
         pts.push({ i, u: i / (cols - 1), v: j / (rows - 1), a: r() - 0.5, b: r(), c: r() })
     return { pts }
   },
-  draw(B, s, t, W, H, p) {
+  draw(B, s, t, W, screen, p) {
     const mobile = W < 700
-    const base = H * (mobile ? 0.34 : 0.4)
+    // the ribbon fills the space between the top line and the name
+    const [top, end] = s.room || [screen * 0.1, screen * 0.56]
+    const H = Math.min(screen, (end - top) / 0.52)
+    const base = (top + end) / 2 + H * 0.05
     const amp = H * 0.12
     const size = mobile ? 0.8 : 0.95
     for (const q of s.pts) {
@@ -99,13 +91,13 @@ export const ribbon = {
 
       const d = smooth(0.5, 0.7, u) * (1 - smooth(0.78, 0.93, u))
       if (d > 0) {
-        if (q.c < d * 0.5) continue
+        if (q.c < d * 0.5) { B.add(x, y, 0, 0); continue }
         x += q.a * d * W * 0.06 + Math.sin(t * 0.7 + q.c * TAU) * d * 7
         y -= q.b * q.b * d * H * 0.26 * (q.v < 0.5 ? 1 : 0.35)
         y += Math.cos(t * 0.5 + q.c * 9) * d * 5
       }
       // the far tail thins into a dotted line whose spacing widens
-      if (u > 0.9 && q.i % Math.round(1 + (u - 0.9) * 70) !== 0) continue
+      if (u > 0.9 && q.i % Math.round(1 + (u - 0.9) * 70) !== 0) { B.add(x, y, 0, 0); continue }
 
       const o = repel(x, y, p)
       const shade = 0.16 + 0.74 * Math.abs(twist) * (0.3 + 0.7 * q.v)
@@ -140,10 +132,10 @@ export const corridor = {
         const z = z0 + dc * 0.085
         const sc = f / z
         const fade = Math.min(1, 4.5 / z) * smooth(0.3, 0.5, z)
-        if (fade < 0.02) continue
+        const gone = fade < 0.02
         const rr = clamp(0.0042 * sc, 0.4, 3.6)
         for (let row = 0; row < ROWS; row++) {
-          if (row % 9 === 8 || (row + pa.skip) % 17 === 0) continue
+          if (row % 9 === 8 || (row + pa.skip) % 17 === 0 || gone) { B.add(cx + X * sc, cy, 0, 0); continue }
           const Y = -1.05 + (row / (ROWS - 1)) * 2.1
           const o = repel(cx + X * sc, cy + Y * sc, p, 140, 26)
           B.rect(o.x, o.y - rr / 2, rr * 2.4, rr, fade)
@@ -159,7 +151,7 @@ export const corridor = {
         const sc = f / z
         const sx = cx + X * sc
         const sy = cy + 1.2 * sc
-        if (sy > H + 4 || sx < -4 || sx > W + 4) continue
+        if (sy > H + 4 || sx < -4 || sx > W + 4) { B.add(sx, sy, 0, 0); continue }
         B.add(sx, sy, clamp(0.0016 * sc, 0.3, 1.1), Math.min(0.55, 1.4 / z))
       }
     }
@@ -192,7 +184,7 @@ export const ring = {
       let dist = Math.abs(a - center)
       if (dist > Math.PI) dist = TAU - dist
       const d = smooth(Math.PI * 0.28, Math.PI * 0.85, dist)
-      if (q.c < d * 0.35) continue
+      if (q.c < d * 0.35) { B.add(cx, cy, 0, 0); continue }
       const rr = R + (q.k - 0.5) * thick * (1 - 0.45 * d)
       const wob = Math.sin(t * 0.8 + q.c * TAU) * d * 6
       const x = cx + Math.cos(a) * rr + q.rx * d * R * 0.55 + wob
@@ -203,56 +195,39 @@ export const ring = {
   },
 }
 
-/* ── 5. text made of dust: particles spring into letterforms ── */
-export function particleText(text) {
+/* ── 5. text made of dots. the full stop is left out, the orange dot sits there ── */
+export function dotText(text) {
   return {
     init(W, H) {
       const off = document.createElement('canvas')
       off.width = Math.max(1, Math.floor(W))
       off.height = Math.max(1, Math.floor(H))
-      const c = off.getContext('2d')
-      const size = Math.min(H * 0.6, (W * 1.65) / text.length)
-      c.font = `500 ${size}px Inter, system-ui, sans-serif`
-      c.textAlign = 'center'
-      c.textBaseline = 'middle'
+      const c = off.getContext('2d', { willReadFrequently: true })
+      const size = Math.min(H * 0.6, (W * 2) / text.length)
+      c.font = `600 ${size}px Newsreader, Georgia, serif`
+      c.textBaseline = 'alphabetic'
       c.fillStyle = '#fff'
       c.letterSpacing = `${-size * 0.05}px`
-      c.fillText(text, off.width / 2, off.height / 2)
+      const w = c.measureText(text).width
+      const x0 = (W - w - size * 0.22) / 2
+      const y0 = H * 0.5 + size * 0.3
+      c.fillText(text, x0, y0)
       const data = c.getImageData(0, 0, off.width, off.height).data
-      const step = W < 700 ? 3 : 4
+      const step = W < 700 ? 2.5 : Math.max(4, size / 46)
       const r = rng(5)
       const pts = []
       for (let y = 0; y < off.height; y += step)
         for (let x = 0; x < off.width; x += step)
-          if (data[(y * off.width + x) * 4 + 3] > 140)
-            pts.push({ tx: x, ty: y, x: r() * W, y: r() * H, vx: 0, vy: 0, c: r() })
-      return { pts, step }
+          if (data[((y | 0) * off.width + (x | 0)) * 4 + 3] > 140) pts.push({ x, y, c: r() })
+      return { pts, step, dot: { x: x0 + w + size * 0.15, y: y0 - size * 0.068, r: size * 0.068 } }
     },
     draw(B, s, t, W, H, p) {
-      const R = 90
-      const size = s.step * 0.34
       for (const q of s.pts) {
-        let ax = (q.tx - q.x) * 0.03
-        let ay = (q.ty - q.y) * 0.03
-        if (p.k > 0.01) {
-          const dx = q.x - p.x
-          const dy = q.y - p.y
-          const d2 = dx * dx + dy * dy
-          if (d2 < R * R) {
-            const d = Math.sqrt(d2) || 1
-            const f = (1 - d / R) * 6 * p.k
-            ax += (dx / d) * f
-            ay += (dy / d) * f
-          }
-        }
-        q.vx = (q.vx + ax) * 0.84
-        q.vy = (q.vy + ay) * 0.84
-        q.x += q.vx
-        q.y += q.vy
-        const shimmer = 0.6 + 0.4 * Math.sin(t * 1.6 + q.c * TAU + q.tx * 0.01)
-        B.add(q.x, q.y, size, shimmer)
+        const o = repel(q.x, q.y, p, 130, 60)
+        B.add(o.x, o.y, s.step * 0.34, 0.62 + 0.38 * Math.sin(t * 1.6 + q.c * TAU + q.x * 0.01))
       }
     },
+    mark: (s) => s.dot,
   }
 }
 
@@ -281,7 +256,7 @@ export const market = {
       const top = H * (1 - h)
       for (let j = 0; j < rows; j++) {
         const y = H - j * step - step / 2
-        if (y < top) break
+        if (y < top) { B.add(x, top, 0, 0); continue }
         const depth = (y - top) / (H - top + 1)
         const r = step * 0.34 * (1 - depth) ** 1.8
         B.add(x, y, r, 0.85 - depth * 0.55)
@@ -289,4 +264,19 @@ export const market = {
       B.add(x, top - step * 0.9, 0.9, 0.85) // the price line itself
     }
   },
+}
+
+/* where the orange dot sits in each scene */
+corridor.mark = (s, t, W, H) => ({ x: W * 0.5, y: H * 0.5, r: 5 })
+ring.mark = (s, t, W, H) => {
+  const m = W < 700
+  const R = Math.min(W * (m ? 0.34 : 0.3), H * 0.36)
+  const a = Math.PI * 0.8 + Math.sin(t * 0.35) * 0.9
+  return { x: (m ? W * 0.5 : W * 0.66) + Math.cos(a) * R * 1.24, y: H * 0.5 + Math.sin(a) * R * 1.24, r: 7 }
+}
+market.mark = (s, t, W, H) => {
+  const x = W * 0.68
+  const u = x + t * 38
+  const h = 0.5 + 0.16 * Math.sin(u * 0.0042) + 0.08 * Math.sin(u * 0.0131 + 1.7) + 0.035 * Math.sin(u * 0.037 + 0.4) + 0.015 * Math.sin(u * 0.11)
+  return { x, y: H * (1 - h) - 12, r: 7 }
 }
