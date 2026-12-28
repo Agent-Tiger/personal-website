@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import longhornsLogo from './assets/longhorns.png'
-import { LINKS, education, current, previous, projects, interests, languages, plates } from './data'
+import { LINKS, education, current, previous, projects, writing, interests, languages, plates } from './data'
 import { corridor, ring, market, particleText } from './art/scenes'
 import DotArt from './components/DotArt'
 import Cursor from './components/Cursor'
@@ -11,6 +11,7 @@ import Section from './components/Section'
 import Plate from './components/Plate'
 import ExperienceList from './components/ExperienceList'
 import ProjectCard from './components/ProjectCard'
+import WritingList from './components/WritingList'
 import PitchTable from './components/PitchTable'
 import CommandPalette from './components/CommandPalette'
 import { GitHubIcon, LinkedInIcon, XIcon, InstagramIcon } from './components/Icons'
@@ -89,6 +90,10 @@ export default function App() {
           <div className="projects">
             {projects.map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
+        </Section>
+
+        <Section id="writing" title="ls ~/writing">
+          <WritingList items={writing} />
         </Section>
 
         <Plate scene={market} caption={plates.pitches} />

@@ -14,10 +14,10 @@ export const quote = '"There is nothing impossible to him who will try" (Alexand
 export const whoami = [
   'sophomore at ut austin studying business + code.',
   'born in pakistan, moved to texas at 9.',
-  'i pitch stocks, research companies, and build tools with ai.',
+  'i research startups, pitch stocks, build tools with ai, and write about it.',
 ]
 
-export const status = 'researching ai compute + ai-driven buyouts'
+export const status = "building ut's angel network + writing about ai in finance"
 
 /* captions under the animated art panels between sections */
 export const plates = {
@@ -33,9 +33,10 @@ export const education = {
 }
 
 export const current = [
+  { role: 'incoming team lead', place: "texan, ut's angel network", date: '2026–now' },
+  { role: 'talent + recruiting', place: 'whop', date: '2026–now' },
   { role: 'applied ai buyout research', place: 'tpg × texas venture group', date: '2026–now' },
   { role: 'ai compute research', place: 'coatue × texas venture group', date: '2026–now' },
-  { role: 'hedge fund research intern', place: 'atom investors lp', date: '2026–now' },
   { role: 'tmt equity research analyst', place: 'consortium research group', date: '2026–now' },
   { role: 'associate', place: 'texas venture group', date: '2026–now' },
   { role: 'senior analyst', place: 'texas capital collective', date: '2025–now' },
@@ -43,6 +44,7 @@ export const current = [
 ]
 
 export const previous = [
+  { role: 'hedge fund research intern', place: 'atom investors lp', date: 'aug–dec 2026' },
   { role: 'ib summer analyst', place: 'logan growth advisors', date: '2026' },
   { role: 'tech ib intern', place: 'concordia capital', date: '2025–2026' },
   { role: 'co-founder', place: 'circle of champions', date: '2024–2025' },
@@ -59,6 +61,7 @@ export const projects = [
     year: '2026',
     blurb: 'an autoresearch loop for equity research: it writes a stock pitch, then tries to break it.',
     details: [
+      'screens 735 us stocks to pick what is worth pitching',
       'agents read filings and calls, argue long and short, and build a model',
       'code recomputes the numbers; a second model fact-checks every claim',
       'a red team attacks the thesis; only improved revisions survive',
@@ -117,6 +120,16 @@ export const projects = [
   },
 ]
 
+/* posts on x, newest first */
+const post = (id) => `https://x.com/HamzzaUsman/status/${id}`
+
+export const writing = [
+  { title: 'the same year, counted eight times', date: 'dec 2026', kind: 'venture', blurb: "i went through eight reports to see why you can't trust the count of new vc funds.", href: post('2136201243051631060') },
+  { title: 'llm look-ahead bias', date: 'dec 2026', kind: 'ai / finance', blurb: 'why a model that already knows what happened looks better at picking stocks than it is.', href: post('2135776130384719933') },
+  { title: 'how rogo is leading ai on wall street', date: 'dec 2026', kind: 'ai / finance', blurb: 'a deep dive on one of the startups selling ai to banks.', href: post('2135387518644178948') },
+  { title: 'where the money in ai for finance went, layer by layer', date: 'dec 2026', kind: 'ai / finance', blurb: 'over half of it has gone to two companies. here is where i think the value is.', href: post('2135199258202493020') },
+]
+
 export const pitches = [
   { ticker: 'PL', name: 'planet labs', side: 'short', date: 'jul 2026', venue: 'consortium', target: '$18.55', thesis: 'real growth, but ~22x forward revenue already assumes years of flawless execution.' },
   { ticker: 'EVLV', name: 'evolv', side: 'long', date: 'apr 2026', venue: 'usit', target: '$8.34', file: '/pitches/evlv.pdf', featured: true, thesis: 'laws and liability push demand for weapons screening; the market underrates recurring revenue.' },
@@ -159,6 +172,7 @@ export const sections = [
   { id: 'about', label: '~/about' },
   { id: 'work', label: '~/work' },
   { id: 'projects', label: '~/projects' },
+  { id: 'writing', label: '~/writing' },
   { id: 'pitches', label: '~/pitches' },
   { id: 'life', label: '~/life' },
 ]

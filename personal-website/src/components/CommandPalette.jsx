@@ -32,6 +32,7 @@ const COMMANDS = {
   about: { desc: 'jump to about', go: 'about' },
   work: { desc: 'jump to experience', go: 'work' },
   projects: { desc: 'jump to projects', go: 'projects' },
+  writing: { desc: 'jump to writing', go: 'writing' },
   pitches: { desc: 'jump to stock pitches', go: 'pitches' },
   life: { desc: 'interests + languages', go: 'life' },
   cv: { desc: 'open my resume', run: () => { open(LINKS.cv); return ['opening resume…'] } },
